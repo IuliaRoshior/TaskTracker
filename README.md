@@ -1,73 +1,429 @@
 # My Diary — TaskTracker
 
-Лабораторная работа №7 «Шаблонизация и работа с базой данных».
-Стек: PHP 8.1+, PDO, SQLite, Composer, Twig 3, HTML/CSS/JavaScript.
+**My Diary** is a task management web application developed as part of Laboratory Assignment No. 7 — *Templating and Database Management*.
 
-## Запуск (PowerShell / Windows)
+The project demonstrates server-side web development, relational database management, object-oriented programming, template engines, and web application security fundamentals.
 
-Открыть терминал в корне проекта `TaskTracker` (где находится `composer.json`).
+## Technology Stack
+
+- **Backend:** PHP 8.1+
+- **Database:** SQLite
+- **Database Access:** PDO
+- **Dependency Management:** Composer
+- **Template Engine:** Twig 3
+- **Frontend:** HTML5, CSS3, JavaScript
+
+## Features
+
+- Task creation, editing, deletion, and completion tracking.
+- Task categorization and priority management.
+- Search functionality and task statistics.
+- Interactive dashboard with calendar integration.
+- Dual rendering support using native PHP templates and Twig.
+- Server-side data validation.
+- CSRF protection and XSS prevention.
+- Parameterized SQL queries.
+- Object-oriented architecture.
+- Database migrations.
+- Custom Twig filters.
+- Automated smoke testing.
+
+## Installation and Setup — Windows
+
+Open PowerShell in the project root directory (`TaskTracker`), where `composer.json` is located.
+
+### 1. Verify the PHP installation
 
 ```powershell
 php -v
 php --ini
 php -m
+```
+
+Ensure that the following PHP extensions are enabled:
+
+- `PDO`
+- `pdo_sqlite`
+- `mbstring`
+
+If any extensions are missing, locate the active `php.ini` configuration file using `php --ini` and enable the required extensions.
+
+```ini
+extension=pdo_sqlite
+extension=mbstring
+```
+
+Verify that the `extension_dir` configuration is correct.
+
+SQLite does not require a separate database server installation.
+
+### 2. Install dependencies
+
+```powershell
 composer install
+```
+
+### 3. Initialize and migrate the database
+
+```powershell
 php migrate_db.php
 php init_db.php
+```
+
+### 4. Start the development server
+
+```powershell
 php -S localhost:8000 -t public public/router.php
 ```
 
-В `php -m` должны присутствовать `PDO`, `pdo_sqlite`, `mbstring`. Если их нет, в используемом `php.ini` (путь показывает `php --ini`) включить `extension=pdo_sqlite` и `extension=mbstring`, проверить `extension_dir`. Для работы PDO SQLite не нужно устанавливать отдельный сервер БД. Не размещать весь проект в document root: публичная папка — только `public/`.
+**Important:** Only the `public/` directory should be configured as the document root. The entire project directory must never be publicly accessible.
 
-Открыть:
-- http://localhost:8000/index.php?view=native — нативные PHP-шаблоны;
-- http://localhost:8000/index.php?view=twig — то же представление через Twig;
-- http://localhost:8000/dashboard.php — исходная панель My Diary с календарём и статистикой.
+### 5. Access the application
 
-`vendor/` и `composer.lock` появятся после первого `composer install` (в архив не включены). При отсутствии Twig нативный вариант доступен независимо от Composer. После установки зависимостей рекомендуется сохранить `composer.lock` в Git.
+| Interface | URL |
+|---|---|
+| Native PHP Templates | [http://localhost:8000/index.php?view=native](http://localhost:8000/index.php?view=native) |
+| Twig Templates | [http://localhost:8000/index.php?view=twig](http://localhost:8000/index.php?view=twig) |
+| Interactive Dashboard | [http://localhost:8000/dashboard.php](http://localhost:8000/dashboard.php) |
 
-## База данных
+The `vendor/` directory and `composer.lock` file are generated after the first execution of `composer install` and are not included in the original archive.
 
-Используется существующая `data/mydiary.sqlite3`, исходные 5 задач сохранены. `config.php` содержит DSN и часовой пояс. `schema.sql` — полная схема для создания новой БД, `init_db.php` — запуск этой схемы. Если требуется пустая БД, сначала сделать резервную копию файла `data/mydiary.sqlite3`, затем переименовать его и выполнить `php init_db.php`. Исходные категории добавляются автоматически. `data/init.sql` — историческая схема до введения категорий; для новой БД использовать именно `schema.sql`.
+The native PHP implementation remains functional without Composer or Twig.
 
-Связь 1:N: `categories.id` → `tasks.category_id`. Каждая задача имеет одну категорию или не имеет категории, а одна категория может иметь несколько задач. При удалении категории у задач устанавливается NULL (`ON DELETE SET NULL`). Внешние ключи включаются в классе `Database` для каждого соединения. `migrate_db.php` проверяет наличие столбца и применяет старую миграцию при необходимости; повторный запуск не добавляет столбец повторно.
+After installing dependencies, committing `composer.lock` to the Git repository is recommended to ensure consistent dependency versions.
 
-## Архитектура
+## Database Architecture
 
-- `public/index.php`, `create.php`, `edit.php`, `delete.php`, `toggle.php` — HTTP-контроллеры.
-- `src/Database.php` — конфигурация подключения PDO, режим исключений, внешние ключи.
-- `src/Task.php`, `Category.php` — модели предметной области.
-- `src/TaskRepository.php`, `CategoryRepository.php` — CRUD, поиск и статистика. Методы репозитория являются ООП-эквивалентами функций CRUD из задания: create → createRecord, findAll → getAllRecords, findById → getRecordById, update → updateRecord, delete → deleteRecord, search → searchRecords.
-- `src/TaskValidator.php`, `TaskForm.php`, `TaskService.php` — валидация, подготовка данных и бизнес-логика, общие для создания и редактирования.
-- `src/View.php` — выбор шаблонизатора, собственный фильтр Twig.
-- `src/Csrf.php`, `handler.php` — токен сессии и общие функции HTTP-слоя.
-- `templates/native/`, `templates/twig/` — отдельные шаблоны. Макет, форма, список и редактирование. В шаблонах нет SQL и чтения `$_POST`/`$_GET`.
-- `public/api.php`, `public/static/` — сохранённые API и интерактивная панель.
+The application uses an existing SQLite database located at `data/mydiary.sqlite3`, preserving the original five sample tasks.
 
-## Дополнительное задание
+### Database Configuration
 
-Собственный фильтр Twig `priority_label` преобразует код приоритета в понятную подпись. Например, `{{ task.priority|priority_label }}` для `high` выводит `High priority`. Он зарегистрирован в `View.php` через `TwigFilter` и используется в списке и форме. Twig использует `extends`, `block`, `include`, `for` и автоматическое HTML-экранирование. Нативные шаблоны используют общую форму через `require` и функцию экранирования на основе `htmlspecialchars`.
+| File | Description |
+|---|---|
+| `config.php` | Database connection settings, DSN, and timezone configuration |
+| `schema.sql` | Complete database schema |
+| `init_db.php` | Database initialization script |
+| `migrate_db.php` | Database migration script |
+| `data/mydiary.sqlite3` | SQLite database |
+| `data/init.sql` | Legacy database schema created before category support was introduced |
 
-ООП: разделены ответственность моделей, репозиториев, валидации и отображения; зависимости внедряются через конструкторы. Миграция дополнительно сохранена, но для задания на 10 баллов выбран вариант «фильтр + ООП».
+### Creating a Fresh Database
 
-## Демонстрация преподавателю
+1. Create a backup of `data/mydiary.sqlite3`.
+2. Rename the existing database file.
+3. Execute the initialization script.
 
-1. Открыть Native PHP; отправить пустую форму: сервер вернёт 422 и покажет ошибки. В этой форме намеренно нет `required` и установлено `novalidate`.
-2. Создать задачу, выбрать категорию, убедиться в её отображении в таблице.
-3. Нажать Edit: открывается `edit.php?id=X`. Изменить поля и сохранить; произойдёт перенаправление на список.
-4. Перейти в Twig и убедиться, что отображаются те же записи. Повторить создание и редактирование, показать `priority_label`.
-5. Удалить тестовую задачу (HTML-форма POST), проверить отсутствие записи в обоих вариантах.
-6. Для CSRF: в инструментах разработчика удалить скрытое поле `csrf_token` перед отправкой формы; сервер вернёт 403. GET-запрос к `delete.php` возвращает 405.
-7. Для XSS: создать запись с названием `<script>alert(1)</script>`. Название должно отображаться текстом, скрипт не должен выполняться. SQL-запросы с данными пользователя используют `prepare` и `execute`; схема и миграция — статические SQL-скрипты.
-8. Открыть Dashboard, проверить календарь, статистику, создание и редактирование с использованием API.
+```powershell
+php init_db.php
+```
 
-## Проверки
+Default categories are inserted automatically.
+
+Use `schema.sql` when creating a new database. The legacy `data/init.sql` file is preserved for historical reference.
+
+### Database Relationships
+
+The database implements a **One-to-Many (1:N)** relationship between categories and tasks.
+
+```text
+categories                      tasks
+┌──────────────────┐            ┌──────────────────┐
+│ id (PK)          │            │ id (PK)          │
+│                  │ 1 ────── N │ category_id (FK) │
+└──────────────────┘            └──────────────────┘
+```
+
+- Each task can belong to one category or remain uncategorized.
+- Each category can contain multiple tasks.
+- Deleting a category automatically sets the associated `category_id` values to `NULL` using `ON DELETE SET NULL`.
+- Foreign key enforcement is enabled for every database connection through the `Database` class.
+
+The migration script verifies whether the required column already exists before applying schema changes, preventing duplicate column creation during repeated execution.
+
+## Application Architecture
+
+The project follows object-oriented programming principles with separation of concerns between controllers, models, repositories, business logic, validation, and presentation.
+
+### Project Structure
+
+```text
+TaskTracker/
+├── public/
+│   ├── index.php
+│   ├── create.php
+│   ├── edit.php
+│   ├── delete.php
+│   ├── toggle.php
+│   ├── dashboard.php
+│   ├── api.php
+│   ├── router.php
+│   └── static/
+├── src/
+│   ├── Database.php
+│   ├── Task.php
+│   ├── Category.php
+│   ├── TaskRepository.php
+│   ├── CategoryRepository.php
+│   ├── TaskValidator.php
+│   ├── TaskForm.php
+│   ├── TaskService.php
+│   ├── View.php
+│   └── Csrf.php
+├── templates/
+│   ├── native/
+│   └── twig/
+├── data/
+│   ├── mydiary.sqlite3
+│   └── init.sql
+├── tests/
+│   └── smoke.php
+├── config.php
+├── handler.php
+├── schema.sql
+├── init_db.php
+├── migrate_db.php
+├── check_db.php
+└── composer.json
+```
+
+### Controllers
+
+| File | Responsibility |
+|---|---|
+| `public/index.php` | Task listing and application entry point |
+| `public/create.php` | Task creation |
+| `public/edit.php` | Task modification |
+| `public/delete.php` | Task deletion |
+| `public/toggle.php` | Task completion status management |
+| `public/dashboard.php` | Interactive dashboard |
+| `public/api.php` | API request processing |
+
+### Models and Database Access
+
+| File | Responsibility |
+|---|---|
+| `src/Database.php` | PDO connection configuration, exception handling, and foreign key enforcement |
+| `src/Task.php` | Task domain model |
+| `src/Category.php` | Category domain model |
+| `src/TaskRepository.php` | Task CRUD operations, search, and statistics |
+| `src/CategoryRepository.php` | Category data management |
+
+### Repository Pattern
+
+The repository methods provide object-oriented equivalents of the CRUD functions defined in the original assignment.
+
+| Repository Method | Functional Equivalent |
+|---|---|
+| `create()` | `createRecord()` |
+| `findAll()` | `getAllRecords()` |
+| `findById()` | `getRecordById()` |
+| `update()` | `updateRecord()` |
+| `delete()` | `deleteRecord()` |
+| `search()` | `searchRecords()` |
+
+### Business Logic and Validation
+
+| File | Responsibility |
+|---|---|
+| `src/TaskValidator.php` | Server-side input validation |
+| `src/TaskForm.php` | Form data preparation and processing |
+| `src/TaskService.php` | Shared business logic for task creation and modification |
+| `src/View.php` | Template engine selection and custom Twig filter registration |
+| `src/Csrf.php` | CSRF token generation and verification |
+| `handler.php` | Shared HTTP request-handling utilities |
+
+### Presentation Layer
+
+The application supports two independent templating implementations.
+
+- `templates/native/` — Native PHP templates.
+- `templates/twig/` — Twig templates.
+
+Both implementations provide shared layouts, task forms, task lists, and editing interfaces.
+
+Templates contain no SQL queries or direct access to `$_POST` and `$_GET` superglobals.
+
+The original API and interactive dashboard are preserved through `public/api.php` and `public/static/`.
+
+## Template Engines
+
+### Native PHP Templates
+
+The native PHP implementation uses:
+
+- Reusable templates through `require`.
+- Shared form components.
+- HTML escaping based on `htmlspecialchars()`.
+- Separation of presentation and application logic.
+
+### Twig Templates
+
+The Twig implementation demonstrates:
+
+- Template inheritance using `extends`.
+- Reusable content sections using `block`.
+- Template inclusion using `include`.
+- Iteration using `for`.
+- Automatic HTML escaping.
+- Custom template filters.
+
+### Custom Twig Filter
+
+The application implements a custom Twig filter called `priority_label`, which converts internal priority codes into human-readable labels.
+
+Example usage:
+
+```twig
+{{ task.priority|priority_label }}
+```
+
+For a task with the priority value `high`, the output is:
+
+```text
+High priority
+```
+
+The filter is registered in `View.php` using `TwigFilter` and is available in both task lists and forms.
+
+## Object-Oriented Programming
+
+The application implements several object-oriented design principles.
+
+- Separation of concerns.
+- Single-responsibility classes.
+- Repository pattern.
+- Constructor-based dependency injection.
+- Reusable validation logic.
+- Separation of business logic and presentation.
+- Centralized database access.
+
+Database migration functionality is also included. The custom Twig filter and object-oriented implementation fulfill the selected advanced requirements of the laboratory assignment.
+
+## Security
+
+The application implements multiple security mechanisms.
+
+### Server-Side Validation
+
+Task creation and editing forms are validated on the server.
+
+The demonstration form intentionally omits the HTML `required` attribute and uses `novalidate` to demonstrate independent server-side validation.
+
+Invalid submissions return an HTTP `422` response with descriptive validation errors.
+
+### CSRF Protection
+
+State-changing form submissions are protected using session-based CSRF tokens.
+
+Requests containing missing or invalid tokens are rejected with an HTTP `403 Forbidden` response.
+
+Task deletion requires a POST request. Unsupported HTTP methods return `405 Method Not Allowed`.
+
+### XSS Prevention
+
+User-provided content is escaped before being rendered in HTML.
+
+- Native PHP templates use `htmlspecialchars()`.
+- Twig templates use automatic HTML escaping.
+
+### SQL Injection Prevention
+
+Database queries containing user-provided values use PDO prepared statements with `prepare()` and `execute()`.
+
+Database initialization and migration scripts contain static SQL statements.
+
+## HTTP Status Codes
+
+| Status Code | Description | Application Use |
+|---|---|---|
+| `403` | Forbidden | Missing or invalid CSRF token |
+| `405` | Method Not Allowed | Unsupported HTTP request method |
+| `422` | Unprocessable Content | Server-side validation failure |
+
+## Manual Testing Scenarios
+
+### 1. Server-Side Validation
+
+- Open the native PHP interface.
+- Submit an empty form.
+- Verify that the server returns HTTP `422`.
+- Confirm that validation errors are displayed.
+
+### 2. Task Creation
+
+- Create a new task.
+- Assign a category.
+- Verify that the task and its category appear in the task list.
+
+### 3. Task Editing
+
+- Click the **Edit** button.
+- Verify that `edit.php?id=X` opens.
+- Modify the task fields and save the changes.
+- Confirm that the application redirects to the updated task list.
+
+### 4. Twig Rendering
+
+- Switch to the Twig interface.
+- Verify that both template engines display the same database records.
+- Repeat task creation and editing.
+- Verify the functionality of the `priority_label` filter.
+
+### 5. Task Deletion
+
+- Delete a test task using the POST form.
+- Verify that the record is removed from both rendering interfaces.
+
+### 6. CSRF Protection
+
+- Open the browser developer tools.
+- Remove the hidden `csrf_token` field before submitting the form.
+- Verify that the server returns HTTP `403`.
+- Send a GET request to `delete.php` and verify that the server returns HTTP `405`.
+
+### 7. XSS Prevention
+
+Create a task with the following title:
+
+```html
+<script>alert(1)</script>
+```
+
+Verify that the title is displayed as plain text and that the script is not executed.
+
+### 8. Dashboard Functionality
+
+Open the dashboard and verify:
+
+- Calendar functionality.
+- Task statistics.
+- Task creation through the API.
+- Task editing through the API.
+
+## Automated Testing
+
+Run the database verification and smoke tests using the following commands:
 
 ```powershell
 php check_db.php
 php tests/smoke.php
 ```
 
-Smoke-тест использует отдельную временную БД SQLite в памяти и не изменяет рабочие данные. Проверяет CRUD, связь, валидацию, поиск и экранирование в шаблонах. Если Twig не установлен, проверка Twig пропускается. Для проверки HTTP-форм и CSRF использовать шаги демонстрации выше.
-#   T a s k T r a c k e r  
- 
+The smoke test uses an isolated, temporary, in-memory SQLite database without modifying application data.
+
+### Test Coverage
+
+- CRUD operations.
+- Database relationships.
+- Input validation.
+- Search functionality.
+- HTML escaping.
+- Template rendering.
+
+Twig-specific tests are automatically skipped if Twig is not installed.
+
+HTTP form handling and CSRF protection should be verified using the manual testing scenarios described above.
+
+---
+
+**My Diary — TaskTracker** demonstrates practical PHP backend development, relational database management, object-oriented architecture, secure form processing, and template-based server-side rendering.

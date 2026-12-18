@@ -1,0 +1,1 @@
+<main class="lab-edit lab-panel"><a href="index.php?view=<?= $escape($engine) ?>">← Back to tasks</a><div class="eyebrow">REFINE THE DETAILS</div><h2>Edit task<span class="accent-period">.</span></h2><?php require __DIR__ . '/form.php'; ?></main>
