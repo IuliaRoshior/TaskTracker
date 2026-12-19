@@ -55,7 +55,7 @@
       </nav>
 
       <section class="create-section" aria-labelledby="createTitle">
-        <div class="eyebrow section-caption">YOUR DAILY FOCUS <span>01 / CREATE</span></div>
+        <div class="eyebrow section-caption">YOUR DAILY FOCUS</div>
         <h2 class="create-title" id="createTitle">Make a task<span class="accent-period">.</span></h2>
         <form id="createForm" class="task-form" method="POST" action="/create.php">
           <input
@@ -79,9 +79,9 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar"><div class="topbar-crumb">MY WORKSPACE <span>/</span> OVERVIEW</div><div class="topbar-right"><span class="live-dot"></span> YOUR SPACE TO GROW <span class="topbar-avatar">M.</span></div></header>
+      <header class="topbar"><div class="topbar-crumb">MY WORKSPACE</div><div class="topbar-right"><span class="live-dot"></span> YOUR SPACE TO GROW <span class="topbar-avatar">M.</span></div></header>
       <section class="intro" aria-labelledby="overviewTitle">
-        <div class="eyebrow">THE BIG PICTURE <span class="intro-line"></span> <span id="weekdayLabel">TODAY</span></div>
+        <span id="weekdayLabel">TODAY</span></div>
         <h2 id="overviewTitle">Make today <em>count.</em></h2>
         <p>Every little thing you finish is progress worth noticing.</p>
       </section>
@@ -93,7 +93,7 @@
       </section>
 
       <section class="progress-section" aria-labelledby="progressTitle">
-        <div class="section-heading"><div><div class="eyebrow">02 / YOUR MOMENTUM</div><h3 id="progressTitle">Task progress</h3></div><span class="decorative-cross">✳</span></div>
+        <h3 id="progressTitle">Task progress</h3></div><span class="decorative-cross">✳</span></div>
         <div class="progress-list">
           <div class="progress-item"><div class="progress-label"><span>Completed tasks</span><span id="completedBarLabel">0 of 0</span></div><div class="progress-track"><div class="progress-fill completed-fill" id="completedBar" style="width:0%"></div></div></div>
           <div class="progress-item"><div class="progress-label"><span>Finished on time</span><span id="onTimeBarLabel">0 of 0</span></div><div class="progress-track"><div class="progress-fill ontime-fill" id="onTimeBar" style="width:0%"></div></div></div>
@@ -102,7 +102,7 @@
       </section>
 
       <section class="insights-section" aria-labelledby="insightsTitle">
-        <div class="section-heading compact"><div><div class="eyebrow">03 / BY THE NUMBERS</div><h3 id="insightsTitle">Year in review <span id="displayYear"></span></h3></div><span class="muted-link">THE JOURNEY SO FAR</span></div>
+        <div class="section-heading compact"><div><h3 id="insightsTitle">Year in review <span id="displayYear"></span></h3></div><span class="muted-link">THE JOURNEY SO FAR</span></div>
         <div class="insight-grid">
           <article class="insight-card positive">
             <div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-check-circle"/></svg></span><span class="insight-category">TASKS COMPLETED</span></div>
