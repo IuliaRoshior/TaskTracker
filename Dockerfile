@@ -24,6 +24,16 @@ RUN mkdir -p data \
 RUN sed -i 's|/var/www/html|/var/www/html/public|g' \
     /etc/apache2/sites-available/000-default.conf
 
+RUN a2enmod rewrite
+
+RUN printf '%s\n' \
+    '<Directory /var/www/html/public>' \
+    '    RewriteEngine On' \
+    '    RewriteRule ^api(/.*)?$ router.php [L,QSA]' \
+    '</Directory>' \
+    > /etc/apache2/conf-available/tasktracker.conf \
+    && a2enconf tasktracker
+
 EXPOSE 80
 
 CMD ["apache2-foreground"]
