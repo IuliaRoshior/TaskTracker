@@ -10,7 +10,7 @@
   <meta name="description" content="My Diary, a calm space for organized days. A task planner with a calendar and progress insights.">
   <title>My Diary · Make space for what matters</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/css/styles.css?v=nav3">
+  <link rel="stylesheet" href="/static/css/styles.css?v=dashboard5">
   <script src="/static/js/app.js?v=nav3" defer></script>
   <link rel="stylesheet" href="/static/css/diary-date.css">
   <script src="/static/js/diary-date.js?v=nav3" defer></script>
@@ -44,7 +44,7 @@
   <div class="app-shell">
     <aside class="sidebar" aria-label="Task creation and navigation">
       <div class="brand-block">
-        <div class="brand-mark"><span class="brand-sun">✳</span> PERSONAL PLANNER <span class="brand-dot"></span> EST. 2026</div>
+        <div class="brand-mark"><span class="brand-sun">✳</span> Personal planner <span class="brand-dot"></span> Est. 2026</div>
         <h1 class="brand-name">My<br><em>Diary.</em></h1>
         <p class="brand-subtitle">A little more intention.<br>A lot more done.</p>
       </div>
@@ -60,7 +60,7 @@
       </nav>
 
       <section class="create-section" aria-labelledby="createTitle">
-        <div class="eyebrow section-caption">YOUR DAILY FOCUS</div>
+        <div class="eyebrow section-caption">Your daily focus</div>
         <h2 class="create-title" id="createTitle">Make a task<span class="accent-period">.</span></h2>
         <form id="createForm" class="task-form" method="POST" action="/create.php">
           <input
@@ -84,7 +84,7 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar"><div class="topbar-crumb">MY WORKSPACE</div><div class="topbar-right"><span class="live-dot"></span> YOUR SPACE TO GROW <span class="topbar-avatar">M.</span></div></header>
+      <header class="topbar"><div class="topbar-crumb">My workspace</div><div class="topbar-right"><span class="live-dot"></span> Your space to grow <span class="topbar-avatar">M.</span></div></header>
       <section class="intro" aria-labelledby="overviewTitle">
         <div class="eyebrow"><span id="weekdayLabel">TODAY</span></div>
         <h2 id="overviewTitle">Make today <em>count.</em></h2>
@@ -92,9 +92,9 @@
       </section>
 
       <section class="overview-metrics" aria-label="Summary">
-        <article class="mini-metric"><span class="mini-label">TOTAL TASKS</span><div><strong id="totalCount">0</strong><button type="button" class="metric-icon blue" data-summary="all" aria-label="Show all tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-list"/></svg></button></div><small>Things on your list</small></article>
-        <article class="mini-metric"><span class="mini-label">COMPLETED</span><div><strong id="completedCount">0</strong><button type="button" class="metric-icon green" data-summary="completed" aria-label="Show completed tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-check"/></svg></button></div><small>Little victories</small></article>
-        <article class="mini-metric"><span class="mini-label">REMAINING</span><div><strong id="activeCount">0</strong><button type="button" class="metric-icon peach" data-summary="active" aria-label="Show remaining tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-clock"/></svg></button></div><small>One at a time</small></article>
+        <article class="mini-metric"><span class="mini-label">Total tasks</span><div><strong id="totalCount">0</strong><button type="button" class="metric-icon blue" data-summary="all" aria-label="Show all tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-list"/></svg></button></div><small>Things on your list</small></article>
+        <article class="mini-metric"><span class="mini-label">Completed</span><div><strong id="completedCount">0</strong><button type="button" class="metric-icon green" data-summary="completed" aria-label="Show completed tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-check"/></svg></button></div><small>Little victories</small></article>
+        <article class="mini-metric"><span class="mini-label">Remaining</span><div><strong id="activeCount">0</strong><button type="button" class="metric-icon peach" data-summary="active" aria-label="Show remaining tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-clock"/></svg></button></div><small>One at a time</small></article>
       </section>
 
       <section class="progress-section" aria-labelledby="progressTitle">
@@ -107,29 +107,29 @@
       </section>
 
       <section class="insights-section" aria-labelledby="insightsTitle">
-        <div class="section-heading compact"><div><h3 id="insightsTitle">Year in review <span id="displayYear"></span></h3></div><span class="muted-link">THE JOURNEY SO FAR</span></div>
+        <div class="section-heading compact"><div><h3 id="insightsTitle">Year in review <span id="displayYear"></span></h3></div><span class="muted-link">The journey so far</span></div>
         <div class="insight-grid">
           <article class="insight-card positive">
-            <div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-check-circle"/></svg></span><span class="insight-category">TASKS COMPLETED</span></div>
+            <div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-check-circle"/></svg></span><span class="insight-category">Tasks completed</span></div>
             <div class="insight-number" id="yearCompleted">0</div>
             <div class="insight-bottom"><span class="insight-change" id="yearCompletedChange">First year of tracking</span><span>this year</span></div>
           </article>
           <article class="insight-card warning">
-            <div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="insight-category">FINISHED LATE</span></div>
+            <div class="insight-top"><span class="insight-icon"><svg class="icon"><use href="#i-clock"/></svg></span><span class="insight-category">Finished late</span></div>
             <div class="insight-number" id="yearLate">0</div>
             <div class="insight-bottom"><span class="insight-change" id="yearLateChange">First year of tracking</span><span>this year</span></div>
           </article>
         </div>
-        <article class="chart-card"><div class="chart-top"><div><span class="mini-label">MONTHLY ACTIVITY</span><h4>Consistency looks good on you.</h4></div><span class="chart-legend"><i></i> Finished tasks</span></div><div id="activityChart" class="bar-chart" role="img" aria-label="Monthly completed tasks chart"></div></article>
+        <article class="chart-card"><div class="chart-top"><div><span class="mini-label">Monthly activity</span><h4>Consistency looks good on you.</h4></div><span class="chart-legend"><i></i> Finished tasks</span></div><div id="activityChart" class="bar-chart" role="img" aria-label="Monthly completed tasks chart"></div></article>
       </section>
 
-      <div class="main-footer"><span>MADE FOR THE EVERYDAY MOMENTS</span><span>✳</span><span>ONE DAY AT A TIME</span></div>
+      <div class="main-footer"><span>Made for the everyday moments</span><span>✳</span><span>One day at a time</span></div>
     </main>
 
     <aside class="right-panel" aria-label="Calendar and task list">
-      <div class="right-header"><div class="eyebrow">YOUR CALENDAR</div><span class="calendar-top-icon"><svg class="icon"><use href="#i-calendar"/></svg></span></div>
+      <div class="right-header"><div class="eyebrow">Your calendar</div><span class="calendar-top-icon"><svg class="icon"><use href="#i-calendar"/></svg></span></div>
       <section class="calendar-card" aria-labelledby="calendarTitle">
-        <div class="calendar-header"><div><p class="small-overline">THE DAYS AHEAD</p><h2 id="calendarTitle">October 2026</h2></div><div class="calendar-actions"><button class="icon-button" id="prevMonth" type="button" aria-label="Previous month"><svg class="icon"><use href="#i-arrow-left"/></svg></button><button class="icon-button" id="nextMonth" type="button" aria-label="Next month"><svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div>
+        <div class="calendar-header"><div><p class="small-overline">The days ahead</p><h2 id="calendarTitle">October 2026</h2></div><div class="calendar-actions"><button class="icon-button" id="prevMonth" type="button" aria-label="Previous month"><svg class="icon"><use href="#i-arrow-left"/></svg></button><button class="icon-button" id="nextMonth" type="button" aria-label="Next month"><svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div>
         <div class="weekdays" aria-hidden="true"><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span></div>
         <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Select a day"></div>
         <div class="calendar-footer"><div><span class="legend-dot has-tasks"></span> Has tasks</div><div><span class="legend-dot today-dot"></span> Today</div><button type="button" id="jumpToday">Go to today <span>↗</span></button></div>
@@ -143,11 +143,11 @@
         <div class="tasks-list" id="tasksList" aria-live="polite"><div class="loading-state">Gathering your tasks…</div></div>
         <div class="task-list-footer"><span id="taskFooter">Showing tasks for your selected day</span><button id="addTaskShortcut" type="button"><svg class="icon"><use href="#i-plus"/></svg> New task</button></div>
       </section>
-      <div class="right-footer">YOUR TIME IS YOURS. USE IT WELL. <span>✳</span></div>
+      <div class="right-footer">Your time is yours. Use it well. <span>✳</span></div>
     </aside>
   </div>
 
-  <dialog id="editDialog" class="edit-dialog" aria-labelledby="editTitle"><form id="editForm" class="edit-form"><div class="modal-top"><div><div class="eyebrow">REFINE THE DETAILS</div><h2 id="editTitle">Edit task<span class="accent-period">.</span></h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><input type="hidden" id="editId"><label for="editTaskTitle">Task name</label><input id="editTaskTitle" maxlength="120"><label for="editTaskDate">Due date</label><input id="editTaskDate" type="date"><label for="editTaskPriority">Priority</label><select id="editTaskPriority"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><label for="editTaskCategory">Category</label><select id="editTaskCategory"><option value="">Uncategorized</option><?php foreach ($categories as $category): ?><option value="<?= $escape($category['id']) ?>"><?= $escape($category['name']) ?></option><?php endforeach; ?></select><label for="editTaskDescription">Notes</label><textarea id="editTaskDescription" rows="3" maxlength="1000"></textarea><button type="submit" class="primary-button">Save changes <span>↗</span></button></form></dialog>
+  <dialog id="editDialog" class="edit-dialog" aria-labelledby="editTitle"><form id="editForm" class="edit-form"><div class="modal-top"><div><div class="eyebrow">Refine the details</div><h2 id="editTitle">Edit task<span class="accent-period">.</span></h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Close dialog"><svg class="icon"><use href="#i-close"/></svg></button></div><input type="hidden" id="editId"><label for="editTaskTitle">Task name</label><input id="editTaskTitle" maxlength="120"><label for="editTaskDate">Due date</label><input id="editTaskDate" type="date"><label for="editTaskPriority">Priority</label><select id="editTaskPriority"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><label for="editTaskCategory">Category</label><select id="editTaskCategory"><option value="">Uncategorized</option><?php foreach ($categories as $category): ?><option value="<?= $escape($category['id']) ?>"><?= $escape($category['name']) ?></option><?php endforeach; ?></select><label for="editTaskDescription">Notes</label><textarea id="editTaskDescription" rows="3" maxlength="1000"></textarea><button type="submit" class="primary-button">Save changes <span>↗</span></button></form></dialog>
   <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
 </body>
 </html>

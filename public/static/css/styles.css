@@ -444,3 +444,65 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .mini-metric button.metric-icon::after {content:"";position:absolute;inset:0;border-radius:12px}
 .mini-metric button.metric-icon:hover::after {box-shadow:inset 0 0 0 1px #86b4bc;background:#316d8f08}
 .mini-metric button.metric-icon:focus-visible::after {outline:3px solid #316d8f;outline-offset:2px}
+
+/* Dashboard typography. Keep shared PHP and Twig views independent. */
+.app-shell {
+  --diary-caption: .875rem;
+  --diary-body: .9375rem;
+  --diary-heading: clamp(1.5rem, 1.7vw, 1.75rem);
+  --diary-digits: clamp(1.875rem, 2.3vw, 2.25rem);
+}
+.app-shell .brand-name {
+  font-size:clamp(3rem,3.65vw,3.875rem);
+  letter-spacing:-.045em;
+  line-height:.99;
+  margin:1.35rem 0 .8rem;
+}
+.app-shell .intro h2 {
+  font-size:clamp(2rem,2.4vw,2.5rem);
+  letter-spacing:-.035em;
+  line-height:1.15;
+  margin:.7rem 0 .6rem;
+}
+.app-shell :is(.create-title,.daily-title-row h2,.section-heading h3,.calendar-header h2) {
+  font-size:var(--diary-heading);
+  line-height:1.2;
+  letter-spacing:-.025em;
+}
+.app-shell :is(.brand-mark,.eyebrow,.topbar-crumb,.topbar-right,.small-overline,
+  .mini-label,.insight-category,.muted-link,.mini-metric small,.main-footer,.right-footer) {
+  font-family:inherit;
+  font-size:var(--diary-caption);
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:.01em;
+}
+.app-shell .brand-mark {text-wrap:pretty}
+.app-shell :is(.mini-label,.insight-category,.topbar-crumb,.right-header .eyebrow) {font-weight:600}
+.app-shell :is(.brand-subtitle,.intro>p,.empty-state p) {font-size:var(--diary-body);line-height:1.55}
+.app-shell :is(.side-link,.template-links a,.task-form label,.progress-label,.calendar-day,.selected-date-row) {
+  font-size:var(--diary-body);
+  font-weight:500;
+  line-height:1.4;
+}
+.app-shell :is(.task-form label,.template-links a,.calendar-day.selected,.task-name) {font-weight:600}
+.app-shell .task-form label {color:#405d6b}
+.app-shell :is(.task-form input,.task-form select,.task-form textarea,.diary-date) {font-size:1rem}
+.app-shell :is(.mini-metric strong,.insight-number) {
+  font-size:var(--diary-digits);
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+.app-shell :is(.progress-label span:last-child,.calendar-day,.mini-metric strong,.insight-number) {
+  font-variant-numeric:tabular-nums;
+}
+.app-shell .insight-number {margin:.65rem 0}
+.app-shell .mini-metric>div {margin:.5rem 0 .35rem}
+.app-shell :is(.task-count,#weekdayLabel) {text-transform:lowercase}
+.app-shell :is(.task-count,#weekdayLabel)::first-letter {text-transform:uppercase}
+.app-shell :is(.main-footer,.right-footer,.muted-link,.small-overline,.mini-metric small) {color:#536875}
+@media(max-width:690px) {
+  .app-shell .brand-name {margin:1rem 0 .5rem}
+  .app-shell .mini-metric>div {margin:0}
+  .app-shell .intro h2 {text-wrap:balance}
+}
