@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .topbar-crumb span{margin:0 12px;color:#485f6b}
 .topbar-right{display:flex;align-items:center;gap:10px;font-size:0.875rem;font-weight:600;letter-spacing:.025em;color:#485f6b;white-space:nowrap}
 .live-dot{height:6px;width:6px;border-radius:50%;background:#7cbd9f}
-.topbar-avatar{width:30px;height:30px;border-radius:50%;background:#dae7e8;display:grid;place-items:center;color:#39748b;letter-spacing:0;font:normal 16px Georgia,serif;margin-left:8px}
+.topbar-avatar{width:30px;height:30px;border-radius:50%;background:#dae7e8;display:grid;place-items:center;color:#39748b;letter-spacing:0;font:normal 14px Georgia,serif;margin-left:8px}
 .intro{padding:39px 0 24px}
 .intro .eyebrow{display:flex;align-items:center;gap:11px}
 .intro-line{height:1px;flex:0 0 24px;background:#b4c5c4}
@@ -119,7 +119,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .warning .insight-change{color:#485f6b}
 .chart-card{border:1px solid #ebefec;background:white;border-radius:13px;padding:18px 19px 14px;margin-top:14px}
 .chart-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
-.chart-top h4{font:normal 16px Georgia,serif;margin:8px 0 0}
+.chart-top h4{font:normal 14px Georgia,serif;margin:8px 0 0}
 .chart-legend{font-size:0.875rem;color:#485f6b;white-space:nowrap}
 .chart-legend i{display:inline-block;background:#77b4c3;width:7px;height:7px;border-radius:2px;margin-right:5px}
 .bar-chart{height:120px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px;align-items:end;margin-top:10px}
