@@ -81,7 +81,7 @@
     <main class="main-content">
       <header class="topbar"><div class="topbar-crumb">MY WORKSPACE</div><div class="topbar-right"><span class="live-dot"></span> YOUR SPACE TO GROW <span class="topbar-avatar">M.</span></div></header>
       <section class="intro" aria-labelledby="overviewTitle">
-        <span id="weekdayLabel">TODAY</span></div>
+        <div class="eyebrow"><span id="weekdayLabel">TODAY</span></div>
         <h2 id="overviewTitle">Make today <em>count.</em></h2>
         <p>Every little thing you finish is progress worth noticing.</p>
       </section>
@@ -93,7 +93,7 @@
       </section>
 
       <section class="progress-section" aria-labelledby="progressTitle">
-        <h3 id="progressTitle">Task progress</h3></div><span class="decorative-cross">✳</span></div>
+        <div class="section-heading"><div><h3 id="progressTitle">Task progress</h3></div><span class="decorative-cross">✳</span></div>
         <div class="progress-list">
           <div class="progress-item"><div class="progress-label"><span>Completed tasks</span><span id="completedBarLabel">0 of 0</span></div><div class="progress-track"><div class="progress-fill completed-fill" id="completedBar" style="width:0%"></div></div></div>
           <div class="progress-item"><div class="progress-label"><span>Finished on time</span><span id="onTimeBarLabel">0 of 0</span></div><div class="progress-track"><div class="progress-fill ontime-fill" id="onTimeBar" style="width:0%"></div></div></div>
@@ -131,7 +131,7 @@
       </section>
 
       <section class="daily-section" aria-labelledby="taskListTitle">
-        <div class="daily-title-row"><div><div class="eyebrow">05 / THE TO-DO LIST</div><h2 id="taskListTitle">Your tasks<span class="accent-period">.</span></h2></div><span class="task-count" id="dayTaskCount">0 TASKS</span></div>
+        <div class="daily-title-row"><div><h2 id="taskListTitle">Your tasks<span class="accent-period">.</span></h2></div><span class="task-count" id="dayTaskCount">0 TASKS</span></div>
         <div class="selected-date-row"><span id="selectedDateLabel">Today</span><span class="selected-date-icon"><svg class="icon"><use href="#i-sparkle"/></svg></span></div>
         <div class="task-controls"><div class="task-tabs" role="group" aria-label="Filter tasks"><button type="button" data-filter="all" class="selected">All</button><button type="button" data-filter="active">To do</button><button type="button" data-filter="completed">Done</button></div><button id="searchToggle" class="icon-button search-toggle" type="button" aria-label="Search tasks" aria-expanded="false"><svg class="icon"><use href="#i-search"/></svg></button></div>
         <div id="searchWrap" class="search-wrap" hidden><label class="sr-only" for="taskSearch">Search tasks</label><input id="taskSearch" type="search" placeholder="Search by name or note…" autocomplete="off"></div>
