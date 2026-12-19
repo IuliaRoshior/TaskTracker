@@ -125,7 +125,7 @@
     </main>
 
     <aside class="right-panel" aria-label="Calendar and task list">
-      <div class="right-header"><div class="eyebrow">04 / YOUR CALENDAR</div><span class="calendar-top-icon"><svg class="icon"><use href="#i-calendar"/></svg></span></div>
+      <div class="right-header"><div class="eyebrow">YOUR CALENDAR</div><span class="calendar-top-icon"><svg class="icon"><use href="#i-calendar"/></svg></span></div>
       <section class="calendar-card" aria-labelledby="calendarTitle">
         <div class="calendar-header"><div><p class="small-overline">THE DAYS AHEAD</p><h2 id="calendarTitle">October 2026</h2></div><div class="calendar-actions"><button class="icon-button" id="prevMonth" type="button" aria-label="Previous month"><svg class="icon"><use href="#i-arrow-left"/></svg></button><button class="icon-button" id="nextMonth" type="button" aria-label="Next month"><svg class="icon"><use href="#i-arrow-right"/></svg></button></div></div>
         <div class="weekdays" aria-hidden="true"><span>MO</span><span>TU</span><span>WE</span><span>TH</span><span>FR</span><span>SA</span><span>SU</span></div>
