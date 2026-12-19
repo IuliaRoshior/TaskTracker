@@ -12,6 +12,8 @@
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/css/styles.css?v=views2">
   <script src="/static/js/app.js" defer></script>
+  <link rel="stylesheet" href="/static/css/diary-date.css">
+  <script src="/static/js/diary-date.js" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
