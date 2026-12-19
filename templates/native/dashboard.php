@@ -10,7 +10,7 @@
   <meta name="description" content="My Diary, a calm space for organized days. A task planner with a calendar and progress insights.">
   <title>My Diary · Make space for what matters</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="/static/css/styles.css?v=views2">
   <script src="/static/js/app.js" defer></script>
 </head>
 <body>
@@ -47,7 +47,10 @@
         <p class="brand-subtitle">A little more intention.<br>A lot more done.</p>
       </div>
 
-      <a href="index.php?view=native">Native PHP</a> · <a href="index.php?view=twig">Twig</a>
+      <nav class="template-links" aria-label="Template views">
+        <a href="index.php?view=native">Native PHP</a>
+        <a href="index.php?view=twig">Twig</a>
+      </nav>
       <nav class="side-nav" aria-label="Views">
         <button class="side-link active" id="navToday" type="button"><svg class="icon"><use href="#i-calendar"/></svg><span>My day</span><span class="nav-indicator"></span></button>
         <button class="side-link" id="navAll" type="button"><svg class="icon"><use href="#i-list"/></svg><span>All tasks</span><span class="nav-count" id="navTotal">0</span></button>

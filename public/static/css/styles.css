@@ -337,10 +337,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand-mark{display:block;text-wrap:balance}
 .brand-dot{display:inline-block;vertical-align:middle;margin:0 .2em;background:#536e77}
 .brand-sun{color:#34748a}
-.sidebar{font-size:0}
-.sidebar>div,.sidebar>nav,.sidebar>section{font-size:1rem}
-.sidebar>a{font-size:1.125rem;color:#2e647b;font-weight:500;padding:5px 0;text-underline-offset:4px}
-.sidebar>a:last-of-type{margin-bottom:15px}
 .brand-subtitle,.intro>p{line-height:1.55}
 .side-link.active,.calendar-footer button,.task-list-footer button{color:#225b73}
 .task-form select,.edit-form select{padding-right:30px}
@@ -409,3 +405,35 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   .weekdays,.calendar-grid{gap:2px}
   .progress-label{align-items:baseline}
 }
+
+/* Links to the two alternative template views. */
+.sidebar .template-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 19px;
+  padding: 4px;
+  border: 1px solid #ceddd8;
+  border-radius: 13px;
+  background: #e2ebe7;
+}
+.template-links a, .template-links a:visited {
+  flex: 1 0 auto;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 8px 7px;
+  border-radius: 9px;
+  background: #fcfdfa;
+  color: #2c586b;
+  text-decoration: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 1px 3px rgba(36,69,96,.07);
+}
+.template-links a:hover,.template-links a:focus-visible {
+  color: white;
+  background: #316d8f;
+}
+.template-links a:focus-visible {outline: 2px solid #244560; outline-offset: 2px}
