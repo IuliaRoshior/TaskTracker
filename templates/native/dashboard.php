@@ -10,10 +10,10 @@
   <meta name="description" content="My Diary, a calm space for organized days. A task planner with a calendar and progress insights.">
   <title>My Diary · Make space for what matters</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
-  <link rel="stylesheet" href="/static/css/styles.css?v=views2">
-  <script src="/static/js/app.js" defer></script>
+  <link rel="stylesheet" href="/static/css/styles.css?v=nav3">
+  <script src="/static/js/app.js?v=nav3" defer></script>
   <link rel="stylesheet" href="/static/css/diary-date.css">
-  <script src="/static/js/diary-date.js" defer></script>
+  <script src="/static/js/diary-date.js?v=nav3" defer></script>
 </head>
 <body>
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -92,9 +92,9 @@
       </section>
 
       <section class="overview-metrics" aria-label="Summary">
-        <article class="mini-metric"><span class="mini-label">TOTAL TASKS</span><div><strong id="totalCount">0</strong><span class="metric-icon blue"><svg class="icon"><use href="#i-list"/></svg></span></div><small>Things on your list</small></article>
-        <article class="mini-metric"><span class="mini-label">COMPLETED</span><div><strong id="completedCount">0</strong><span class="metric-icon green"><svg class="icon"><use href="#i-check"/></svg></span></div><small>Little victories</small></article>
-        <article class="mini-metric"><span class="mini-label">REMAINING</span><div><strong id="activeCount">0</strong><span class="metric-icon peach"><svg class="icon"><use href="#i-clock"/></svg></span></div><small>One at a time</small></article>
+        <article class="mini-metric"><span class="mini-label">TOTAL TASKS</span><div><strong id="totalCount">0</strong><button type="button" class="metric-icon blue" data-summary="all" aria-label="Show all tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-list"/></svg></button></div><small>Things on your list</small></article>
+        <article class="mini-metric"><span class="mini-label">COMPLETED</span><div><strong id="completedCount">0</strong><button type="button" class="metric-icon green" data-summary="completed" aria-label="Show completed tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-check"/></svg></button></div><small>Little victories</small></article>
+        <article class="mini-metric"><span class="mini-label">REMAINING</span><div><strong id="activeCount">0</strong><button type="button" class="metric-icon peach" data-summary="active" aria-label="Show remaining tasks" aria-controls="tasksList"><svg class="icon"><use href="#i-clock"/></svg></button></div><small>One at a time</small></article>
       </section>
 
       <section class="progress-section" aria-labelledby="progressTitle">
@@ -136,7 +136,7 @@
       </section>
 
       <section class="daily-section" aria-labelledby="taskListTitle">
-        <div class="daily-title-row"><div><h2 id="taskListTitle">Your tasks<span class="accent-period">.</span></h2></div><span class="task-count" id="dayTaskCount">0 TASKS</span></div>
+        <div class="daily-title-row"><div><h2 id="taskListTitle" tabindex="-1">Your tasks<span class="accent-period">.</span></h2></div><span class="task-count" id="dayTaskCount">0 TASKS</span></div>
         <div class="selected-date-row"><span id="selectedDateLabel">Today</span><span class="selected-date-icon"><svg class="icon"><use href="#i-sparkle"/></svg></span></div>
         <div class="task-controls"><div class="task-tabs" role="group" aria-label="Filter tasks"><button type="button" data-filter="all" class="selected">All</button><button type="button" data-filter="active">To do</button><button type="button" data-filter="completed">Done</button></div><button id="searchToggle" class="icon-button search-toggle" type="button" aria-label="Search tasks" aria-expanded="false"><svg class="icon"><use href="#i-search"/></svg></button></div>
         <div id="searchWrap" class="search-wrap" hidden><label class="sr-only" for="taskSearch">Search tasks</label><input id="taskSearch" type="search" placeholder="Search by name or note…" autocomplete="off"></div>

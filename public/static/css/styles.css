@@ -437,3 +437,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   background: #316d8f;
 }
 .template-links a:focus-visible {outline: 2px solid #244560; outline-offset: 2px}
+
+/* The icon button also covers its summary card. */
+.mini-metric {position:relative}
+.mini-metric button.metric-icon {border:0;padding:0;cursor:pointer}
+.mini-metric button.metric-icon::after {content:"";position:absolute;inset:0;border-radius:12px}
+.mini-metric button.metric-icon:hover::after {box-shadow:inset 0 0 0 1px #86b4bc;background:#316d8f08}
+.mini-metric button.metric-icon:focus-visible::after {outline:3px solid #316d8f;outline-offset:2px}

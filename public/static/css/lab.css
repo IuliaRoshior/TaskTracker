@@ -45,3 +45,14 @@
 .lab-form select,.lab-form input,.lab-form textarea{min-width:0;max-width:100%}
 .lab-nav,.lab-actions,.lab-search{gap:8px}
 @media(max-width:980px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+
+.template-guide {margin:0 0 22px;color:#334e5d;line-height:1.55;font-size:1rem}
+.template-guide>p {margin:0 0 12px}
+.guide-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-grid article {padding:16px 20px;border-radius:14px;background:#fffefa;border:1px solid #dde6e2;overflow-wrap:anywhere}
+.guide-grid article.current {background:#e6f1ef;border-color:#9fc5c1}
+.guide-grid h2 {font:normal 1.375rem Georgia,serif;color:#244560;margin:0 0 6px}
+.guide-grid p {margin:0}
+.guide-grid code {font-size:.95em;color:#255978}
+.lab-form .diary-date {font-size:inherit;background:white;cursor:pointer}
+@media(max-width:760px){.guide-grid{grid-template-columns:1fr;gap:10px}}

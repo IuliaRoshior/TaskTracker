@@ -208,13 +208,16 @@ function drawTasks() {
 }
 
 
+let taskRequest = 0;
 async function loadTasks() {
+  const request = ++taskRequest;
   const params = new URLSearchParams();
   if (state.viewMode === 'day') params.set('date', state.selectedDate);
   if (state.viewMode === 'completed' || state.filter === 'completed') params.set('status', 'completed');
   else if (state.filter === 'active') params.set('status', 'active');
   if (state.query) params.set('q', state.query);
   const result = await api('/api/tasks?' + params.toString());
+  if (request !== taskRequest) return;
   state.tasks = result.tasks;
   drawTasks();
 }
@@ -397,7 +400,6 @@ function setup() {
   $('editForm').addEventListener('submit', saveEdit);
   $('tasksList').addEventListener('click', taskAction);
   $('closeDialog').addEventListener('click', () => $('editDialog').close());
-  $('editDialog').addEventListener('click', event => { if (event.target === $('editDialog')) $('editDialog').close(); });
   $('prevMonth').addEventListener('click', async () => { const date = new Date(state.viewYear, state.viewMonth - 1, 1); state.viewYear = date.getFullYear(); state.viewMonth = date.getMonth(); try { await loadCalendar(); } catch(err) { notify(err.message,true); } });
   $('nextMonth').addEventListener('click', async () => { const date = new Date(state.viewYear, state.viewMonth + 1, 1); state.viewYear = date.getFullYear(); state.viewMonth = date.getMonth(); try { await loadCalendar(); } catch(err) { notify(err.message,true); } });
   $('jumpToday').addEventListener('click', goToday);
@@ -417,6 +419,23 @@ function setup() {
     if (wrap.hidden && state.query) { state.query = ''; $('taskSearch').value = ''; loadTasks().catch(err=>notify(err.message,true)); }
   });
   let searchTimer;
+  document.querySelectorAll('[data-summary]').forEach(button => {
+    button.addEventListener('click', () => {
+      clearTimeout(searchTimer);
+      state.filter = button.dataset.summary;
+      state.viewMode = state.filter === 'completed' ? 'completed' : 'all';
+      state.query = '';
+      $('taskSearch').value = '';
+      const draftDate = $('newDate').value;
+      updateNav();
+      $('newDate').value = draftDate;
+      drawCalendar();
+      $('tasksList').scrollTop = 0;
+      $('taskListTitle').focus({preventScroll:true});
+      $('taskListTitle').scrollIntoView({block:'center'});
+      loadTasks().catch(err => notify(err.message, true));
+    });
+  });
   $('taskSearch').addEventListener('input', event => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { state.query = event.target.value.trim(); loadTasks().catch(err => notify(err.message,true)); }, 180);

@@ -32,6 +32,20 @@
     <div class="dp-days" role="group" aria-label="Choose a date"></div>
     <div class="dp-foot"><button type="button" data-today>Today</button><button type="button" data-cancel>Cancel</button></div>`;
   document.body.append(dialog);
+  // Backdrop events target the dialog itself, as do clicks on its padding.
+  for (const modal of document.querySelectorAll('dialog.diary-picker, dialog.edit-dialog')) {
+    const outside = event => {
+      const box = modal.getBoundingClientRect();
+      return event.target === modal && (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom);
+    };
+    let startedOutside = false;
+    modal.addEventListener('pointerdown', event => { startedOutside = outside(event); });
+    modal.addEventListener('click', event => {
+      if (startedOutside && outside(event)) modal.close();
+      startedOutside = false;
+    });
+  }
   const grid = dialog.querySelector('.dp-days');
   let input, cursor;
   function draw(focus = false) {
@@ -79,7 +93,7 @@
     e.preventDefault();
     draw(true);
   });
-  for (const id of ['newDate','editTaskDate']) {
+  for (const id of ['newDate','editTaskDate','due_date']) {
     const field = document.getElementById(id);
     if (!field) continue;
     const initial = field.value;
