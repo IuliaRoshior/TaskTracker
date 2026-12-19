@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= $escape($pageTitle) ?> · My Diary</title>
-<link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/css/styles.css"><link rel="stylesheet" href="/static/css/lab.css?v=nav3">
+<link rel="icon" href="/static/favicon.svg"><link rel="stylesheet" href="/static/css/styles.css"><link rel="stylesheet" href="/static/css/lab.css?v=type4">
 <link rel="stylesheet" href="/static/css/diary-date.css">
 <script defer src="/static/js/diary-date.js?v=nav3"></script>
 </head>

@@ -1,8 +1,8 @@
 {% extends 'layout.twig' %}
 {% block content %}
 <main class="lab-grid">
-<section class="lab-panel"><div class="eyebrow">01 / CREATE</div><h2>Make a task<span class="accent-period">.</span></h2>{% include 'form.twig' %}</section>
-<section class="lab-panel"><div class="eyebrow">02 / THE TO-DO LIST</div><h2>Your tasks<span class="accent-period">.</span></h2>
+<section class="lab-panel"><h2>Make a task<span class="accent-period">.</span></h2>{% include 'form.twig' %}</section>
+<section class="lab-panel"><h2>Your tasks<span class="accent-period">.</span></h2>
 <form method="get" action="index.php" class="lab-search"><input type="hidden" name="view" value="{{ engine }}"><input type="search" name="q" value="{{ query }}" placeholder="Search by name or note…" aria-label="Search tasks"><button type="submit">Search</button><a href="index.php?view={{ engine }}">Reset</a></form>
 <p class="lab-count">{{ tasks|length }} tasks</p><div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>
 {% for task in tasks %}<tr><td><strong>{{ task.title }}</strong><div class="lab-note">{{ task.description }}</div></td><td>{{ task.due_date }}</td><td><span class="priority-tag {{ task.priority }}">{{ task.priority|priority_label }}</span></td><td>{{ task.category_name }}</td><td><form method="post" action="toggle.php"><input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="view" value="{{ engine }}"><input type="hidden" name="id" value="{{ task.id }}"><button type="submit" class="lab-link">{{ task.completed ? '✓ Done' : 'To do' }}</button></form></td><td><div class="lab-actions"><a href="edit.php?id={{ task.id }}&amp;view={{ engine }}">Edit</a><form method="post" action="delete.php" onsubmit="return confirm('Delete this task?')"><input type="hidden" name="id" value="{{ task.id }}"><input type="hidden" name="view" value="{{ engine }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button type="submit" class="lab-danger">Delete</button></form></div></td></tr>

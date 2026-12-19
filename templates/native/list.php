@@ -1,6 +1,6 @@
 <main class="lab-grid">
-<section class="lab-panel"><div class="eyebrow">01 / CREATE</div><h2>Make a task<span class="accent-period">.</span></h2><?php require __DIR__ . '/form.php'; ?></section>
-<section class="lab-panel"><div class="eyebrow">02 / THE TO-DO LIST</div><h2>Your tasks<span class="accent-period">.</span></h2>
+<section class="lab-panel"><h2>Make a task<span class="accent-period">.</span></h2><?php require __DIR__ . '/form.php'; ?></section>
+<section class="lab-panel"><h2>Your tasks<span class="accent-period">.</span></h2>
 <form method="get" action="index.php" class="lab-search"><input type="hidden" name="view" value="<?= $escape($engine) ?>"><input type="search" name="q" value="<?= $escape($query) ?>" placeholder="Search by name or note…" aria-label="Search tasks"><button type="submit">Search</button><a href="index.php?view=<?= $escape($engine) ?>">Reset</a></form>
 <p class="lab-count"><?= $escape(count($tasks)) ?> tasks</p>
 <div class="lab-table-wrap"><table class="lab-table"><thead><tr><th>Task</th><th>Due date</th><th>Priority</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>
