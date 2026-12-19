@@ -43,9 +43,18 @@ response = await fetch(path, {
     }
 });
   } catch (_) { throw new Error('Could not connect to the server. Please try again.'); }
-  if (response.status === 204) return null;
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || Object.values(body.errors || {}).join(' ') || 'Something went wrong.');
+  const creating = path === '/api/tasks' && options.method === 'POST';
+  if (response.status === 204 && !creating) return null;
+  const body = await response.json().catch(() => null);
+  const message = body?.error || Object.values(body?.errors || {}).join(' ');
+  if (message || !response.ok) {
+    throw new Error(message || `Request failed (HTTP ${response.status}).`);
+  }
+  if (creating && (response.redirected || response.status !== 201 ||
+      !Number.isSafeInteger(body?.id) || body.id < 1)) {
+    throw new Error('Could not confirm task creation. Refresh the list before retrying.');
+  }
+  if (body === null) throw new Error('Invalid server response.');
   return body;
 }
 function notify(message, error = false) {
@@ -173,7 +182,7 @@ function drawTasks() {
               ? `<span class="priority-tag">${htmlEscape(shortDate(task.due_date))}</span>`
               : ''}
 
-            ${task.overdue ? '<span class="overdue-tag">Overdue</span>' : ''}
+            ${(!task.completed && task.due_date && task.due_date < todayISO()) ? '<span class="overdue-tag">Overdue</span>' : ''}
           </div>
         </div>
 
@@ -211,7 +220,7 @@ async function loadTasks() {
 }
 function setText(id, value) { $(id).textContent = value; }
 function changeLabel(value, isLate = false) {
-  if (value === null) return 'First year of tracking';
+  if (!Number.isFinite(value)) return 'No prior comparison';
   if (value === 0) return '→ 0% vs last year';
   return `${value > 0 ? '↑' : '↓'} ${Math.abs(value)}% vs last year`;
 }
@@ -221,10 +230,60 @@ function drawChart(months) {
   $('activityChart').innerHTML = months.map((count, i) => `<div class="chart-column" title="${count} completed in month ${i+1}"><div class="chart-bar ${count === 0 ? 'empty' : ''}" style="height:${Math.max(3, Math.round(count / max * 82))}px"></div><span class="chart-month">${names[i]}</span></div>`).join('');
   $('activityChart').setAttribute('aria-label', `Monthly completed tasks: ${months.map((v, i) => `${i+1}: ${v}`).join(', ')}`);
 }
+function summarize(tasks, today = todayISO()) {
+  const year = Number(today.slice(0, 4));
+  const done = tasks.filter(t => t.completed);
+  const active = tasks.length - done.length;
+  const overdue = tasks.filter(t => !t.completed && t.due_date && t.due_date < today).length;
+  const months = Array(12).fill(0);
+  let onTime = 0, late = 0, previous = 0, previousLate = 0;
+  let missingDates = false;
+  for (const task of done) {
+    const date = task.completed_at?.slice(0, 10);
+    if (!date) {
+      missingDates = true;
+      continue;
+    }
+    const afterDue = task.due_date && date > task.due_date;
+    if (!afterDue) onTime++;
+    const y = Number(date.slice(0, 4));
+    if (y === year) {
+      months[Number(date.slice(5, 7)) - 1]++;
+      if (afterDue) late++;
+    } else if (y === year - 1) {
+      previous++;
+      if (afterDue) previousLate++;
+    }
+  }
+  const count = months.reduce((a, b) => a + b, 0);
+  const rate = (n, d) => d ? n * 100 / d : 0;
+  const change = (n, base) => base ? Math.round((n - base) * 100 / base) : null;
+  return {
+    total: tasks.length, completed: done.length, active, overdue, year,
+    on_time: missingDates ? '—' : onTime,
+    completion_rate: rate(done.length, tasks.length),
+    overdue_rate: rate(overdue, active),
+    on_time_rate: missingDates ? 0 : rate(onTime, done.length),
+    completed_year: missingDates ? '—' : count,
+    late_year: missingDates ? '—' : late,
+    completed_change: missingDates ? null : change(count, previous),
+    late_change: missingDates ? null : change(late, previousLate),
+    monthly_completed: missingDates ? null : months
+  };
+}
+
 async function loadStats() {
-  const s = await api('/api/stats');
-  console.log('Ответ /api/stats:', s);
-  console.log('monthly_completed:', s.monthly_completed);
+  // The current stats endpoint only supplies monthly totals.
+  const result = await api('/api/tasks');
+  if (!Array.isArray(result?.tasks)) throw new Error('Task statistics unavailable.');
+  const s = summarize(result.tasks);
+  if (!s.monthly_completed) {
+    const series = (await api('/api/stats').catch(() => null))?.monthly_completed;
+    if (Array.isArray(series) && series.length === 12 && series.every(Number.isFinite)) {
+      s.monthly_completed = series;
+      s.completed_year = series.reduce((a, b) => a + b, 0);
+    }
+  }
   setText('totalCount', s.total);
   setText('completedCount', s.completed);
   setText('activeCount', s.active);
@@ -240,7 +299,8 @@ async function loadStats() {
   setText('yearLate', s.late_year);
   setText('yearCompletedChange', changeLabel(s.completed_change));
   setText('yearLateChange', changeLabel(s.late_change, true));
-  drawChart(s.monthly_completed);
+  if (s.monthly_completed) drawChart(s.monthly_completed);
+  else setText('activityChart', 'Unavailable');
 }
 async function refreshCalendarAndTasks() {
   try { updateNav(); await Promise.all([loadCalendar(), loadTasks()]); }

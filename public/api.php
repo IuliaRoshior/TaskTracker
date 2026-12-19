@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 /**
  * API для взаимодействия MyDiary с сервером.
  */
@@ -289,41 +291,39 @@ if ($path === '/api/tasks' && $method === 'GET') {
  */
 if ($path === '/api/tasks' && $method === 'POST') {
 
-    $data = json_decode(
-        file_get_contents('php://input'),
-        true
-    );
-    if (!is_array($data) || array_is_list($data)) {
-    http_response_code(400);
+    $payload = json_decode(file_get_contents('php://input'));
+    if (!is_object($payload)) {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid JSON object']);
+        exit;
+    }
 
-    echo json_encode([
-        'error' => 'Invalid JSON object'
-    ]);
+    $data = (array) $payload;
+    // Reject missing, empty and invisible-only names before saving.
+    $title = $data['title'] ?? null;
+    if (!is_string($title) || preg_match('/[^\p{Z}\p{C}\s]/u', $title) !== 1) {
+        http_response_code(422);
+        echo json_encode(['errors' => ['title' => 'Task title cannot be empty.']]);
+        exit;
+    }
 
+    $errors = $service->save($data);
+    if ($errors !== []) {
+        http_response_code(422);
+        echo json_encode(['errors' => $errors]);
+        exit;
+    }
+
+    $id = (int) $db->lastInsertId();
+    if ($id < 1 || $repository->findById($id) === null) {
+        http_response_code(500);
+        echo json_encode(['error' => 'Could not confirm task creation. Refresh the list before retrying.']);
+        exit;
+    }
+
+    http_response_code(201);
+    echo json_encode(['message' => 'Task created successfully', 'id' => $id]);
     exit;
-}
-/**
- * Создает объект TaskValidator для валидации данных формы задачи.
- * @var TaskValidator $validator объект TaskValidator
- */
-$errors = $service->save($data);
-if ($errors !== []) {
-    http_response_code(422);
-    echo json_encode(['errors' => $errors]);
-    exit;
-}
-http_response_code(201);
-/**
- * Возвращает успешный ответ с кодом 201 и идентификатором созданной задачи.
- * @param int $id идентификатор созданной задачи
- */
-echo json_encode([
-    'message' => 'Task created successfully',
-    'id' => (int) $db->lastInsertId()
-]);
-
-
-exit;
 }
 
 /**
